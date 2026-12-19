@@ -7,7 +7,7 @@
    on the website will then send messages to that address.
    ========================================================= */
 
-var IROLI_EMAIL = "your-email@example.com";
+var IROLI_EMAIL = "iroli.cancer.foundation@gmail.com";
 
 /* ---------- Nothing below this line needs changing ---------- */
 
@@ -46,6 +46,44 @@ var IROLI_EMAIL = "your-email@example.com";
       if (done) done.hidden = false;
     });
   });
+
+  // Events: registration status, countdown and "Register now" buttons
+  var events = document.querySelectorAll(".event[data-reg]");
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  function tick() {
+    var now = Date.now();
+    events.forEach(function (ev) {
+      var start = new Date(ev.getAttribute("data-start")).getTime();
+      var reg = ev.getAttribute("data-reg");
+      if (start <= now) reg = "closed";
+      var badge = ev.querySelector(".reg-status");
+      var cd = ev.querySelector(".countdown");
+      var btn = ev.querySelector(".reg-btn");
+      badge.className = "reg-status reg-" + reg;
+      badge.textContent = reg === "open" ? "Registration open" : reg === "closed" ? "Registration closed" : "Registration opens soon";
+      ev.classList.toggle("is-closed", reg === "closed");
+      if (cd) cd.hidden = reg !== "open";
+      if (btn) btn.hidden = reg !== "open";
+      if (reg === "open" && cd) {
+        var t = Math.max(0, Math.floor((start - now) / 1000));
+        cd.querySelector('[data-cd="d"]').textContent = Math.floor(t / 86400);
+        cd.querySelector('[data-cd="h"]').textContent = pad(Math.floor(t % 86400 / 3600));
+        cd.querySelector('[data-cd="m"]').textContent = pad(Math.floor(t % 3600 / 60));
+        cd.querySelector('[data-cd="s"]').textContent = pad(t % 60);
+      }
+    });
+  }
+  if (events.length) {
+    tick();
+    setInterval(tick, 1000);
+    document.querySelectorAll(".reg-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var sel = document.getElementById("r-event");
+        var title = b.closest(".event").getAttribute("data-title");
+        if (sel) sel.value = title;
+      });
+    });
+  }
 
   // Year in footer
   var y = document.getElementById("year");

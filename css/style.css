@@ -389,7 +389,7 @@ ul.check li::before { content: ""; position: absolute; left: 0; top: 4px; width:
 .calendar-box iframe { width: 100%; min-height: 600px; border: 0; }
 
 /* Wider breakpoint for the menu now that it has more items */
-@media (max-width: 1240px) {
+@media (max-width: 1330px) {
   .menu-btn { display: block; }
   .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--irul); flex-direction: column; align-items: stretch; padding: 12px 20px 20px; border-bottom: 3px solid var(--oli); }
   .nav a { padding: 12px 14px; font-size: 1rem; }
@@ -402,7 +402,7 @@ ul.check li::before { content: ""; position: absolute; left: 0; top: 4px; width:
   .hero::after { display: none; }
   .hero::before { right: 50%; top: 170px; transform: translate(50%, -50%); width: 760px; height: 760px; }
 }
-@media (min-width: 1241px) and (max-width: 1400px) { .nav a { padding: 8px 8px; font-size: .8rem; } }
+@media (min-width: 1331px) and (max-width: 1440px) { .nav a { padding: 8px 7px; font-size: .79rem; } .header-inner { gap: 12px; } }
 
 /* Founding Circle */
 .nav a.btn-legacy { border: 1px solid var(--oli); color: var(--oli-bright); margin-left: 6px; }
@@ -424,3 +424,46 @@ ul.check li::before { content: ""; position: absolute; left: 0; top: 4px; width:
 .sanskrit { font-family: var(--display); font-style: italic; color: var(--kumkum); font-size: 1.05rem; letter-spacing: .03em; margin-bottom: 18px; }
 .bio { text-align: left; font-size: .96rem; line-height: 1.7; border-top: 1px solid #E7E1D2; padding-top: 18px; margin-top: 18px; } .person { align-self: start; }
 .person .subtitle { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.2rem; color: #8a6d2c; margin: -4px 0 14px; }
+/* Event registration status and countdown */
+.reg-status { display: inline-block; font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; margin-bottom: 10px; }
+.reg-status.reg-open { background: #1D5E45; color: #fff; }
+.reg-status.reg-soon { background: #F3E6C4; color: #6b5317; }
+.reg-status.reg-closed { background: #E4E1DA; color: #5b5f63; }
+.countdown { display: flex; gap: 10px; flex-wrap: wrap; margin: 4px 0 16px; }
+.countdown span { background: var(--irul); color: #d9c9a0; border-radius: 10px; padding: 8px 12px; min-width: 72px; text-align: center; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; }
+.countdown b { display: block; font-family: var(--serif); font-size: 1.6rem; font-weight: 500; color: var(--oli-bright); letter-spacing: 0; line-height: 1.1; }
+.btn-sm { padding: 9px 18px; font-size: .82rem; margin-right: 12px; }
+.event.is-closed { opacity: .7; }
+.people-list { list-style: none; padding: 0; margin: 0 0 1.2em; }
+.people-list li { padding: 10px 0; border-bottom: 1px solid #E7E1D2; }
+.countdown[hidden], .reg-btn[hidden] { display: none !important; }
+/* Leadership: profiles open on click */
+.person.leader { text-align: center; }
+.person.leader h3 { font-size: 1.5rem; margin: .2em 0 .3em; }
+.person.leader .org { max-width: 30em; margin: 0 auto; }
+details.profile { margin-top: 18px; border-top: 1px solid #E7E1D2; padding-top: 14px; }
+details.profile summary { cursor: pointer; list-style: none; display: inline-block; font-weight: 600; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; color: var(--kumkum); padding: 8px 18px; border: 1px solid var(--oli); border-radius: 999px; }
+details.profile summary::-webkit-details-marker { display: none; }
+details.profile summary::after { content: " +"; }
+details.profile[open] summary::after { content: " \2212"; }
+details.profile[open] summary { margin-bottom: 20px; }
+details.profile ul { text-align: left; }
+details.profile .term { font-size: .88rem; color: var(--muted); text-align: left; }
+@media (min-width: 1441px) { .header-inner { max-width: 1400px; gap: 14px; } .nav a { padding: 8px 9px; font-size: .84rem; } }
+/* Elenchus Oncology journal */
+.card.pillar h3 { font-size: 1.6rem; margin-bottom: .1em; }
+.card.pillar .pillar-sub { font-family: var(--serif-alt, "Cormorant Garamond", Georgia, serif); font-style: italic; font-size: 1.12rem; color: #8a6d2c; margin-bottom: .8em; }
+.card.pillar p { font-size: .93rem; }
+@media (max-width: 640px) { table.journal-map { font-size: .85rem; } table.journal-map td, table.journal-map th { padding: 10px; } }
+.card.pillar h3 { font-family: "Cormorant Garamond", Georgia, serif; text-transform: none; font-variant: normal; font-weight: 600; font-size: 1.9rem; letter-spacing: 0; }
+/* Invitation status on people cards */
+.person .status { display: inline-block; font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
+.person .status.ok { background: rgba(29,94,69,.12); color: var(--pacha); }
+.person .status.pending { background: #F3E6C4; color: #6b5317; }
+/* Draft banner and notice */
+.draft-banner { background: #A8231C; color: #fff; text-align: center; font-size: .8rem; letter-spacing: .03em; padding: 7px 16px; line-height: 1.4; }
+.draft-banner strong { letter-spacing: .12em; }
+.draft-banner a { color: #fff; text-decoration: underline; margin-left: 4px; }
+.draft-notice { border-top: 1px solid rgba(201,166,86,.25); margin-top: 30px; padding-top: 22px; font-size: .8rem; line-height: 1.6; color: #BFC5CB; }
+.draft-notice h4 { color: var(--oli-bright); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 8px; }
+.draft-notice p { margin: 0 0 .7em; max-width: 70em; }
