@@ -7,22 +7,48 @@
    on the website will then send messages to that address.
    ========================================================= */
 
-var IROLI_EMAIL = "iroli.cancer.foundation@gmail.com";
+var IROLI_EMAIL = "info@iroli.org";
+
+/* ---------------------------------------------------------
+   Separate addresses for each desk (IN USE from 25 Dec 2026)
+   Each button and form sends to the desk that matches its page.
+   To go back to a single address, change USE_DESK_ADDRESSES
+   from true to false.
+   --------------------------------------------------------- */
+var USE_DESK_ADDRESSES = true;
+var IROLI_DESKS = {
+  general: "info@iroli.org",
+  donate:  "donate@iroli.org",
+  partner: "partners@iroli.org",
+  grants:  "grants@iroli.org",
+  media:   "media@iroli.org"
+};
 
 /* ---------- Nothing below this line needs changing ---------- */
 
 (function () {
+  // Which desk should this button or form write to?
+  function emailFor(el) {
+    if (!USE_DESK_ADDRESSES) return IROLI_EMAIL;
+    if (el.closest && el.closest(".topbar, .site-footer")) return IROLI_DESKS.general;
+    var page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+    var desk = { "donate.html": "donate", "founding-circle.html": "donate", "partner.html": "partner",
+                 "grants.html": "grants", "press.html": "media" }[page] || "general";
+    return IROLI_DESKS[desk];
+  }
+
   var notSet = IROLI_EMAIL.indexOf("example.com") !== -1;
 
   // Show the email address wherever a page asks for it
   document.querySelectorAll("[data-email]").forEach(function (el) {
-    el.textContent = notSet ? "[email address coming soon]" : IROLI_EMAIL;
-    if (el.tagName === "A") el.href = "mailto:" + IROLI_EMAIL;
+    var to = emailFor(el);
+    el.textContent = notSet ? "[email address coming soon]" : to;
+    if (el.tagName === "A") el.href = "mailto:" + to;
   });
 
   // Simple mailto links with a subject line
   document.querySelectorAll("[data-mail-subject]").forEach(function (el) {
-    el.href = "mailto:" + IROLI_EMAIL + "?subject=" + encodeURIComponent(el.getAttribute("data-mail-subject"));
+    el.href = "mailto:" + emailFor(el) + "?subject=" + encodeURIComponent(el.getAttribute("data-mail-subject"));
   });
 
   // Forms: turn the filled-in form into a ready-to-send email
@@ -39,7 +65,7 @@ var IROLI_EMAIL = "iroli.cancer.foundation@gmail.com";
       });
       var who = form.querySelector('[name="name"]');
       if (who && who.value) subject += " - " + who.value;
-      window.location.href = "mailto:" + IROLI_EMAIL +
+      window.location.href = "mailto:" + emailFor(form) +
         "?subject=" + encodeURIComponent(subject) +
         "&body=" + encodeURIComponent(lines.join("\n\n"));
       var done = form.querySelector(".form-done");
